@@ -2,7 +2,7 @@ using Biblioteca.Common;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Configurar CORS para permitir peticiones de Swagger/Navegador
+// Configurar CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll", policy =>
@@ -24,14 +24,14 @@ Biblioteca.BL.Services.ServiceCollectionExtensions.AddServiceConnector(builder.S
 
 var app = builder.Build();
 
-// 2. Habilitar CORS antes del enrutamiento
 app.UseCors("AllowAll");
 
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+// Habilitar Swagger siempre (sin el 'if')
+app.UseSwagger();
+app.UseSwaggerUI();
+
+// Redirección para que al entrar a la raíz se vea Swagger
+app.MapGet("/", () => Results.Redirect("/swagger"));
 
 app.UseHttpsRedirection();
 app.UseAuthorization();
