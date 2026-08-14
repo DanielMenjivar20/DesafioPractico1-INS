@@ -1,4 +1,7 @@
 using Biblioteca.Common;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+// Asegúrate de importar también el espacio de nombres de tu capa DAL o DbContext si es necesario
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +26,23 @@ builder.Services.Configure<AppSettings>(builder.Configuration.GetSection("AppSet
 Biblioteca.BL.Services.ServiceCollectionExtensions.AddServiceConnector(builder.Services);
 
 var app = builder.Build();
+
+// Bloque para aplicar migraciones/crear tablas automáticamente en la base de datos de la nube
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try
+    {
+        // Reemplaza 'Biblioteca.DAL.TuDbContextContext' con el nombre exacto de tu clase DbContext
+        // var context = services.GetRequiredService<Biblioteca.DAL.TuDbContextContext>();
+        // context.Database.Migrate(); // Usa esto si manejas migraciones formales
+    }
+    catch (Exception ex)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "Ocurrió un error al aplicar las migraciones a la base de datos.");
+    }
+}
 
 app.UseCors("AllowAll");
 

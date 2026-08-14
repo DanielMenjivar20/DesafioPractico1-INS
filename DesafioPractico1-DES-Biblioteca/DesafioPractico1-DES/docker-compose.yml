@@ -1,1 +1,23 @@
-﻿
+﻿services:
+  biblioteca-api:
+    build: .
+    ports:
+      - "8081:8080"
+    depends_on:
+      - biblioteca-db
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=biblioteca-db;Port=5432;Database=biblioteca_db_3ioe;Username=biblioteca_db_3ioe_user;Password=VD7hNupYgOuPSMsz5hZT6fSse3rONmEK
+
+  biblioteca-db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=biblioteca_db_3ioe
+      - POSTGRES_USER=biblioteca_db_3ioe_user
+      - POSTGRES_PASSWORD=VD7hNupYgOuPSMsz5hZT6fSse3rONmEK
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
