@@ -1,1 +1,3 @@
 # DesafioPractico1-DES
+
+En este proyecto, se utilizo el ejemplo de biblioteca.API donde tenia el registro de Autor, donde este proyecto se publico a un servicio web que fue Render e igual la creacion de su base de datos en la nube fue en Render. Para poder levantar este proyecto en la nube fue necesario de crear dos archvos que fueron DcokerFile y Docker Compose donde este ultimo es el resposnable que la API y la base de datos esten conectadas y funcionen bien y el DockerFile solo crea la imagen de nuestro proyecto donde se puede verificar con un comando que es "docker run -d -p 8081:8080 --name [nombre-app]-container [nombre-app]".
